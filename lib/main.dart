@@ -34,7 +34,7 @@ class TokiLiteApp extends StatelessWidget {
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
-  final List> rooms = const [
+  final rooms = const [
     {'title': 'दोस्ती और मस्ती 💛', 'host': 'प्रवीण', 'users': '12'},
     {'title': 'हिंदी शायरी और गाने 🎵', 'host': 'राहुल', 'users': '8'},
     {'title': 'क्रिकेट चर्चा लाइव 🏏', 'host': 'अमित', 'users': '25'},
