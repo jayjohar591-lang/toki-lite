@@ -25,6 +25,15 @@ jobs:
       - name: Create Android files
         run: flutter create . --org com.tokilite.app --project-name toki_lite --platforms android
 
+      - name: Set minSdkVersion to 23
+        run: |
+          if [ -f android/app/build.gradle ]; then
+            sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 23/g; s/minSdkVersion flutter.minSdkVersion/minSdkVersion 23/g; s/minSdkVersion 21/minSdkVersion 23/g' android/app/build.gradle
+          fi
+          if [ -f android/app/build.gradle.kts ]; then
+            sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 23/g; s/minSdk = 21/minSdk = 23/g' android/app/build.gradle.kts
+          fi
+
       - name: Install dependencies
         run: flutter pub get
 
