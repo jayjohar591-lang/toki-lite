@@ -5,9 +5,14 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
+  try {
+    await Firebase.initializeApp();
+  } catch (e) {
+    debugPrint('Firebase error: $e');
+  }
   runApp(const TokiLiteApp());
 }
+
 
 class TokiLiteApp extends StatelessWidget {
   const TokiLiteApp({super.key});
