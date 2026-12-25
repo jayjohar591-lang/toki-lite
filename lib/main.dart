@@ -13,7 +13,6 @@ void main() async {
   runApp(const TokiLiteApp());
 }
 
-
 class TokiLiteApp extends StatelessWidget {
   const TokiLiteApp({super.key});
 
@@ -31,23 +30,26 @@ class TokiLiteApp extends StatelessWidget {
         ),
         scaffoldBackgroundColor: const Color(0xFFFFFDF5),
       ),
-      home: StreamBuilder<User?>(
-        stream: FirebaseAuth.instance.authStateChanges(),
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Scaffold(
-              body: Center(child: CircularProgressIndicator()),
-            );
-          }
-          if (snapshot.hasData) {
-            return ProfileCheckScreen(user: snapshot.data!);
-          }
-          return const LanguageScreen();
-        },
-      ),
+      home: Firebase.apps.isEmpty
+          ? const LanguageScreen()
+          : StreamBuilder<User?>(
+              stream: FirebaseAuth.instance.authStateChanges(),
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Scaffold(
+                    body: Center(child: CircularProgressIndicator()),
+                  );
+                }
+                if (snapshot.hasData) {
+                  return ProfileCheckScreen(user: snapshot.data!);
+                }
+                return const LanguageScreen();
+              },
+            ),
     );
   }
 }
+
 
 class ProfileCheckScreen extends StatelessWidget {
   final User user;
