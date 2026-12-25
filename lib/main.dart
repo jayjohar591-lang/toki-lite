@@ -6,10 +6,19 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
-    await Firebase.initializeApp();
+    await Firebase.initializeApp(
+      options: const FirebaseOptions(
+        apiKey: 'AIzaSyASBUTYEXdaQdw5DV3_1kL4NojKkFp3EVs',
+        appId: '1:957943539788:android:d001c02d430283d55dece9',
+        messagingSenderId: '957943539788',
+        projectId: 'toki-lite-1d591',
+        storageBucket: 'toki-lite-1d591.firebasestorage.app',
+      ),
+    );
   } catch (e) {
     debugPrint('Firebase error: $e');
   }
+  
     ErrorWidget.builder = (FlutterErrorDetails details) {
     return Scaffold(
       backgroundColor: const Color(0xFFFFFDF5),
