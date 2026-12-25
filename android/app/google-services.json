@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "957943539788",
+    "project_id": "toki-lite-1d591",
+    "storage_bucket": "toki-lite-1d591.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:957943539788:android:d001c02d430283d55dece9",
+        "android_client_info": {
+          "package_name": "com.tokilite.app.toki_lite"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyASBUTYEXdaQdw5DV3_1kL4NojKkFp3EVs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
