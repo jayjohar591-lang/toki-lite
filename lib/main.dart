@@ -10,6 +10,23 @@ void main() async {
   } catch (e) {
     debugPrint('Firebase error: $e');
   }
+    ErrorWidget.builder = (FlutterErrorDetails details) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFFFFDF5),
+      body: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Center(
+          child: SingleChildScrollView(
+            child: Text(
+              'Error:\n${details.exception}',
+              style: const TextStyle(color: Colors.red, fontSize: 16),
+            ),
+          ),
+        ),
+      ),
+    );
+  };
+  
   runApp(const TokiLiteApp());
 }
 
